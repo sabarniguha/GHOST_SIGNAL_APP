@@ -1,0 +1,68 @@
+{
+  "project": "GHOST SIGNAL",
+  "version": "2.8.0",
+  "region": "Kolkata, West Bengal, India",
+  "datasets": [
+    {
+      "id": "kolkata-weather-live",
+      "domain": "weather",
+      "provider": "Open-Meteo Forecast API",
+      "url": "https://api.open-meteo.com/v1/forecast",
+      "data_type": "current conditions and forecast",
+      "refresh": "on-demand via POST /datasets/weather/live",
+      "storage": "SQLite external_records; weather signals are also normalized into the signal store",
+      "limitations": [
+        "Model/forecast data, not direct station observations",
+        "No background refresh is configured"
+      ]
+    },
+    {
+      "id": "kolkata-weather-history",
+      "domain": "weather",
+      "provider": "Open-Meteo Historical Weather API",
+      "url": "https://archive-api.open-meteo.com/v1/archive",
+      "data_type": "hourly historical weather",
+      "refresh": "on-demand via POST /datasets/weather/historical; maximum 32 calendar days per request",
+      "storage": "SQLite external_records and normalized signal store"
+    },
+    {
+      "id": "kolkata-gtfs-static",
+      "domain": "transport",
+      "provider": "Calcutta Transport community GTFS repository",
+      "url": "https://github.com/arkodeepg/calcutta-transport",
+      "data_type": "routes, stops, trips, stop times, agencies and calendars",
+      "refresh": "on-demand via POST /datasets/transport/static",
+      "storage": "SQLite external_records",
+      "limitations": [
+        "Static timetable/reference data, not live vehicle positions or delays",
+        "Historical snapshots begin when this application first imports the data"
+      ]
+    },
+    {
+      "id": "kolkata-osm-transit-network",
+      "domain": "transport",
+      "provider": "OpenStreetMap via Overpass API",
+      "url": "https://overpass-api.de/api/interpreter",
+      "data_type": "mapped public-transport stops, platforms and railway features",
+      "refresh": "on-demand via POST /datasets/transport/live-network",
+      "storage": "SQLite external_records",
+      "limitations": [
+        "Mapped infrastructure only; not live operational status"
+      ]
+    },
+    {
+      "id": "india-ndma-sachet-alerts",
+      "domain": "disaster",
+      "provider": "NDMA SACHET HTML alert listing + CAP 1.2 XML",
+      "url": "https://sachet.ndma.gov.in/cap_public_website/rss/rss_india.xml",
+      "data_type": "India-wide alerts; HTML listing entries with linked CAP XML documents and Kolkata/West Bengal local matching",
+      "refresh": "on-demand via POST /datasets/disaster/ndma",
+      "storage": "SQLite external_records; matched local alerts are also normalized into the signal store",
+      "limitations": [
+        "The .xml feed URL currently returns a styled HTML listing; connector detects this and extracts FetchXMLFile links",
+        "India-wide feed; local matching uses available alert text/area names and may miss polygon-only or abbreviated geography"
+      ]
+    }
+  ],
+  "sync_all_endpoint": "POST /datasets/sync-all"
+}
