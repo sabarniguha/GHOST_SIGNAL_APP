@@ -1,0 +1,26 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Schedule an already-deployed GHOST SIGNAL stale-monitor Lambda.
+Parameters:
+  MonitorLambdaArn:
+    Type: String
+    Description: ARN of the Lambda running app.monitor.lambda_handler.
+  ScheduleExpression:
+    Type: String
+    Default: rate(15 minutes)
+Resources:
+  GhostSignalStaleMonitorSchedule:
+    Type: AWS::Events::Rule
+    Properties:
+      Description: Periodically scan GHOST SIGNAL evidence for stale reports.
+      ScheduleExpression: !Ref ScheduleExpression
+      State: ENABLED
+      Targets:
+        - Arn: !Ref MonitorLambdaArn
+          Id: GhostSignalStaleMonitor
+  AllowEventBridgeInvokeMonitor:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref MonitorLambdaArn
+      Principal: events.amazonaws.com
+      SourceArn: !GetAtt GhostSignalStaleMonitorSchedule.Arn
