@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220"><title>GHOST SIGNAL | Intelligence Console</title>
+  <link rel="stylesheet" href="/static/dashboard.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar"><div class="brand"><div class="brand-mark">G</div><div><div class="brand-name">GHOST SIGNAL</div><div class="brand-sub">EVIDENCE INTELLIGENCE CONSOLE</div></div></div><div class="top-right"><span class="live-dot"></span><span id="connection">CONNECTING</span><span class="updated" id="updated">—</span><button id="notify" class="quiet">Enable alerts</button></div></header>
+    <main>
+      <section class="hero"><div><div class="eyebrow">SITUATIONAL AWARENESS / OVERVIEW</div><h1>Signal intelligence</h1><p>Monitor evidence quality, contradictions and information freshness in one place.</p></div><div class="hero-actions"><button id="refresh" class="primary">↻ Refresh data</button><a href="/docs" class="quiet link-btn">API documentation ↗</a></div></section>
+      <section class="metrics" id="metrics"><article class="metric"><span>Incoming reports</span><strong id="m-reports">—</strong><small>All stored signals</small></article><article class="metric"><span>Monitored entities</span><strong id="m-entities">—</strong><small>Distinct entities</small></article><article class="metric"><span>Contradictions</span><strong id="m-conflicts">—</strong><small>Conflicting claim groups</small></article><article class="metric"><span>Active alerts</span><strong id="m-alerts">—</strong><small>Stale or conflicting evidence</small></article></section>
+      <section class="content-grid"><article class="panel alerts-panel"><div class="panel-head"><div><div class="eyebrow">LIVE MONITOR</div><h2>Alert stream</h2></div><span class="pill" id="alert-count">0 ACTIVE</span></div><div id="alerts" class="alerts-list"><div class="empty">Waiting for signal data…</div></div><div class="panel-foot">Auto-refreshes every 10 seconds while this console is open.</div></article>
+      <article class="panel"><div class="panel-head"><div><div class="eyebrow">EVIDENCE LANDSCAPE</div><h2>Monitored intelligence</h2></div><span class="muted" id="group-count">0 groups</span></div><div class="table-wrap"><table><thead><tr><th>ENTITY / TOPIC</th><th>REPORTS</th><th>CONFIDENCE</th><th>STATUS</th></tr></thead><tbody id="analysis-rows"><tr><td colspan="4" class="empty">No signals loaded.</td></tr></tbody></table></div></article></section>
+      <section class="content-grid advanced-grid">
+        <article class="panel"><div class="panel-head"><div><div class="eyebrow">INCIDENT TRIAGE</div><h2>Incident register</h2></div><span class="pill">RULE-BASED</span></div><div id="incidents" class="alerts-list"><div class="empty">Loading incident register…</div></div></article>
+        <article class="panel"><div class="panel-head"><div><div class="eyebrow">EVENT HISTORY</div><h2>Signal timeline</h2></div><span class="muted">Latest 12 events</span></div><div class="review-controls"><input id="reviewer" maxlength="120" placeholder="Reviewer name" aria-label="Reviewer name"><select id="review-verdict" aria-label="Review verdict"><option value="verified">Verified</option><option value="incorrect">Incorrect</option><option value="inconclusive">Inconclusive</option></select></div><div id="timeline" class="alerts-list"><div class="empty">Loading timeline…</div></div></article>
+      </section>
+      <section class="panel investigator-panel"><div class="panel-head"><div><div class="eyebrow">AI INVESTIGATION</div><h2>Ask the evidence investigator</h2><p class="subtext">Strands is optional. When disabled or unavailable, the API returns deterministic findings instead.</p></div></div><form id="investigate-form" class="selectors"><input id="investigate-entity" required placeholder="Entity" aria-label="Investigation entity"><input id="investigate-topic" required placeholder="Topic" aria-label="Investigation topic"><input id="investigate-question" placeholder="What should be investigated?" aria-label="Investigation question"><button class="primary" type="submit">Investigate</button></form><pre id="investigate-result" class="graph-note" aria-live="polite">Investigation results will appear here.</pre></section>
+      <section class="panel ingest-panel"><div class="panel-head"><div><div class="eyebrow">SOURCE CONNECTOR</div><h2>Import an RSS / Atom feed</h2><p class="subtext">Pull-based ingestion. Only use trusted public feeds.</p></div></div><form id="rss-form" class="selectors"><input id="rss-url" type="url" required placeholder="https://example.org/feed.xml" aria-label="Feed URL"><input id="rss-entity" required minlength="2" placeholder="Entity" aria-label="Entity"><input id="rss-topic" required minlength="2" placeholder="Topic" aria-label="Topic"><input id="rss-source" required placeholder="Source name" aria-label="Source name"><button class="primary" type="submit">Import feed</button></form><div id="rss-result" class="graph-note" role="status"></div></section>
+      <section class="panel dataset-panel">
+        <div class="panel-head"><div><div class="eyebrow">REAL-WORLD DATA CONNECTORS</div><h2>Kolkata live + historical datasets</h2><p class="subtext">Pull real weather, public transport reference data and official disaster alerts into the local evidence store.</p></div><span class="pill">PULL-BASED</span></div>
+        <div class="dataset-actions">
+          <button class="primary" id="sync-weather-live" type="button">Sync live weather</button>
+          <label>Historical start <input id="weather-start" type="date"></label>
+          <label>Historical end <input id="weather-end" type="date"></label>
+          <button class="quiet" id="sync-weather-history" type="button">Import historical weather</button>
+          <button class="quiet" id="sync-transport-static" type="button">Import Kolkata GTFS</button>
+          <button class="quiet" id="sync-transport-live" type="button">Sync live mapped stops</button>
+          <button class="quiet" id="sync-ndma" type="button">Sync NDMA disaster alerts</button>
+        </div>
+        <div id="dataset-status" class="graph-note" role="status">Checking dataset connector status…</div>
+        <div id="dataset-impact" class="graph-note" role="status">Loading cross-domain Kolkata context…</div>
+        <div id="dataset-result" class="graph-note" role="status">Choose a connector to import real data.</div>
+        <p class="subtext">Important: Open-Meteo weather is model/forecast and reanalysis data; Kolkata GTFS is community-maintained static timetable/reference data; OpenStreetMap is a live mapped-infrastructure snapshot, not live vehicle tracking. NDMA SACHET provides official CAP alerts. Always confirm emergencies with official authorities.</p>
+      </section>
+      <section class="panel graph-panel"><div class="panel-head graph-head"><div><div class="eyebrow">PROVENANCE EXPLORER</div><h2>Visual evidence graph</h2><p class="subtext">Explore how sources, reports and claims connect.</p></div><div class="selectors"><select id="entity-select" aria-label="Entity"><option value="">Select entity</option></select><select id="topic-select" aria-label="Topic"><option value="">Select topic</option></select></div></div><div class="graph-legend"><span><i class="source-key"></i> Source</span><span><i class="signal-key"></i> Signal</span><span><i class="claim-key"></i> Claim</span><span><i class="dependency-key"></i> Dependency / URL</span></div><div id="graph" class="graph"><div class="empty">Select an entity and topic to inspect its evidence graph.</div></div><div id="graph-note" class="graph-note">Graph relationships are derived from stored evidence provenance.</div></section>
+      <section class="panel groq-panel">
+        <div class="panel-head"><div><div class="eyebrow">GROQ AI · ANALYST COPILOT</div><h2>Chat with GHOST SIGNAL</h2><p class="subtext">Ask questions about stored reports, contradictions, source independence and decision assurance. Groq explains deterministic findings; it does not change scores.</p></div><span class="pill" id="groq-status">CHECKING GROQ</span></div>
+        <div class="chat-scope"><label>Evidence scope <select id="chat-entity"><option value="">All entities</option></select></label><label>Topic <select id="chat-topic"><option value="">All topics</option></select></label><button type="button" class="quiet" id="chat-clear">Clear chat</button></div>
+        <div id="chat-messages" class="chat-messages" aria-live="polite"><div class="chat-welcome"><strong>GHOST SIGNAL AI</strong><p>Ask: “What is contradictory?”, “Which sources need independent verification?” or “Summarize the strongest evidence.”</p></div></div>
+        <form id="chat-form" class="chat-form"><textarea id="chat-input" required maxlength="3000" rows="2" placeholder="Ask the Groq-powered analyst assistant…" aria-label="Message to GHOST SIGNAL AI"></textarea><button class="primary" id="chat-send" type="submit">Send ↗</button></form>
+        <div class="graph-note">Requires a Groq API key configured on the server. Your key stays in the backend environment and is never sent to the browser. Answers are grounded in stored evidence, not live web search.</div>
+      </section>
+      <footer>GHOST SIGNAL · Deterministic intelligence first · Confidence is an explainable engineering score, not a calibrated probability.</footer>
+    </main>
+  </div>
+  <script src="/static/dashboard.js" defer></script>
+</body></html>
